@@ -1,0 +1,937 @@
+2026-12-28 14:49:39,489 - ERROR - Data loading failed
+Traceback (most recent call last):
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.InvalidColumnReference: there is no unique or exclusion constraint matching the ON CONFLICT specification
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\src\load.py", line 73, in load_products
+    connection.execute(text("""
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        INSERT INTO products
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+            processed_at = EXCLUDED.processed_at
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\CH VAMSHI KRISHNA\OneDrive\Desktop\ecommerce_etl_pipeline\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.InvalidColumnReference) there is no unique or exclusion constraint matching the ON CONFLICT specification
+
+[SQL: 
+                INSERT INTO products
+                SELECT * FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET
+                    title = EXCLUDED.title,
+                    price = EXCLUDED.price,
+                    description = EXCLUDED.description,
+                    category = EXCLUDED.category,
+                    image = EXCLUDED.image,
+                    rating_rate = EXCLUDED.rating_rate,
+                    rating_count = EXCLUDED.rating_count,
+                    processed_at = EXCLUDED.processed_at
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-28 14:52:10,985 - INFO - Successfully loaded 20 products
+2026-12-28 10:52:49,637 - INFO - ETL pipeline started
+2026-12-28 10:52:51,359 - ERROR - Database loading failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/src/load.py", line 99, in load_products
+    conn.execute(text(
+    ~~~~~~~~~~~~^^^^^^
+        f'ALTER TABLE staging_products ALTER COLUMN "{column}" TYPE JSONB USING "{column}"::jsonb'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.DataError: (psycopg2.errors.InvalidTextRepresentation) invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+[SQL: ALTER TABLE staging_products ALTER COLUMN "images" TYPE JSONB USING "images"::jsonb]
+(Background on this error at: https://sqlalche.me/e/21/9h9h)
+2026-12-28 10:52:51,368 - ERROR - ETL pipeline failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 99, in load_products
+    conn.execute(text(
+    ~~~~~~~~~~~~^^^^^^
+        f'ALTER TABLE staging_products ALTER COLUMN "{column}" TYPE JSONB USING "{column}"::jsonb'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.DataError: (psycopg2.errors.InvalidTextRepresentation) invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+[SQL: ALTER TABLE staging_products ALTER COLUMN "images" TYPE JSONB USING "images"::jsonb]
+(Background on this error at: https://sqlalche.me/e/21/9h9h)
+2026-12-28 10:52:53,044 - ERROR - Email notification failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 99, in load_products
+    conn.execute(text(
+    ~~~~~~~~~~~~^^^^^^
+        f'ALTER TABLE staging_products ALTER COLUMN "{column}" TYPE JSONB USING "{column}"::jsonb'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.DataError: (psycopg2.errors.InvalidTextRepresentation) invalid input syntax for type json
+DETAIL:  Token "'" is invalid.
+CONTEXT:  JSON data, line 1: ['...
+
+[SQL: ALTER TABLE staging_products ALTER COLUMN "images" TYPE JSONB USING "images"::jsonb]
+(Background on this error at: https://sqlalche.me/e/21/9h9h)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/src/monitor.py", line 37, in send_failure_email
+    server.login(email_user, email_password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 753, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 651, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 441, in docmd
+    return self.getreply()
+           ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 414, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed
+2026-12-28 11:00:34,988 - INFO - ETL pipeline started
+2026-12-28 11:00:36,815 - ERROR - Database loading failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-28 11:00:36,823 - ERROR - ETL pipeline failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-28 11:00:38,568 - ERROR - Email notification failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/src/monitor.py", line 37, in send_failure_email
+    server.login(email_user, email_password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 753, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 651, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 441, in docmd
+    return self.getreply()
+           ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 414, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed
+2026-12-28 11:03:56,517 - INFO - ETL pipeline started
+2026-12-28 11:03:58,361 - ERROR - Database loading failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-28 11:03:58,369 - ERROR - ETL pipeline failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2026-12-28 11:04:00,148 - ERROR - Email notification failed
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/main.py", line 28, in run_pipeline
+    load_products()
+    ~~~~~~~~~~~~~^^
+  File "/app/src/load.py", line 116, in load_products
+    conn.execute(text(f"""
+    ~~~~~~~~~~~~^^^^^^^^^^
+        INSERT INTO products ({column_sql})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        DO UPDATE SET {update_sql}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<9 lines>...
+        param_dict=param_dict,
+    )
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "discountPercentage" of relation "products" does not exist
+LINE 2: ...id", "title", "description", "category", "price", "discountP...
+                                                             ^
+
+[SQL: 
+                INSERT INTO products ("id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at")
+                SELECT "id", "title", "description", "category", "price", "discountPercentage", "rating_rate", "rating_count", "stock", "brand", "sku", "weight", "warrantyInformation", "shippingInformation", "availabilityStatus", "returnPolicy", "minimumOrderQuantity", "thumbnail", "images", "meta", "tags", "processed_at"
+                FROM staging_products
+                ON CONFLICT (id)
+                DO UPDATE SET "title" = EXCLUDED."title", "description" = EXCLUDED."description", "category" = EXCLUDED."category", "price" = EXCLUDED."price", "discountPercentage" = EXCLUDED."discountPercentage", "rating_rate" = EXCLUDED."rating_rate", "rating_count" = EXCLUDED."rating_count", "stock" = EXCLUDED."stock", "brand" = EXCLUDED."brand", "sku" = EXCLUDED."sku", "weight" = EXCLUDED."weight", "warrantyInformation" = EXCLUDED."warrantyInformation", "shippingInformation" = EXCLUDED."shippingInformation", "availabilityStatus" = EXCLUDED."availabilityStatus", "returnPolicy" = EXCLUDED."returnPolicy", "minimumOrderQuantity" = EXCLUDED."minimumOrderQuantity", "thumbnail" = EXCLUDED."thumbnail", "images" = EXCLUDED."images", "meta" = EXCLUDED."meta", "tags" = EXCLUDED."tags", "processed_at" = EXCLUDED."processed_at"
+            ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/src/monitor.py", line 37, in send_failure_email
+    server.login(email_user, email_password)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 753, in login
+    (code, resp) = self.auth(
+                   ~~~~~~~~~^
+        authmethod, getattr(self, method_name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        initial_response_ok=initial_response_ok)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 651, in auth
+    (code, resp) = self.docmd("AUTH", mechanism + " " + response)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 441, in docmd
+    return self.getreply()
+           ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/smtplib.py", line 414, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed")
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed
